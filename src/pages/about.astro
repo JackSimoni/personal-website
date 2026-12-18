@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+---
+
+<Base title="About" description={`About ${site.name}`}>
+  <div class="wrap page">
+    <h1>About</h1>
+    <p class="lede">
+      I'm a first-year physics PhD student at Cornell University, interested in high energy theory and
+      phenomenology, quantum entanglement, and cosmology.
+    </p>
+
+    <p>
+      I did my undergraduate degree at Manhattan University, graduating in 2026 with a B.S. in Physics (minor
+      in Mathematics) as part of the honors program. Since 2023 I've worked with the ATLAS Collaboration, most recently
+      on the QE-HZZ analysis team, which tested quantum entanglement between pairs of Z bosons produced in Higgs
+      decays. That measurement is now published in <em>Physical Review Letters</em>. My honors thesis, advised by
+      Dr. Rostislav Konoplich, studied how such entanglement observables respond to physics beyond the Standard
+      Model. I also co-authored a cosmology paper, published in <em>Universe</em>, proposing that horizon
+      entanglement could help resolve the Hubble tension.
+    </p>
+
+    <p>
+      <!-- TODO: add a sentence about your Cornell group/advisor and what you want to work on next. -->
+      This site is where I'll collect my research, write about physics, and keep track of what I'm learning.
+    </p>
+
+    <h2>Beyond research</h2>
+    <p>
+      I've enjoyed tutoring and outreach, including organizing physics tutoring sessions for the Society of Physics
+      Students and speaking with prospective students about research as an undergraduate.
+    </p>
+    <!-- TODO: add a short personal line (hobbies, music, anything you like). -->
+  </div>
+</Base>

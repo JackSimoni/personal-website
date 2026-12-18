@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+---
+
+<Base title="CV" description="Curriculum vitae">
+  <div class="wrap page">
+    <h1>CV</h1>
+    <p class="lede">A short summary. The PDF has the full list of presentations, training, and service.</p>
+    <div class="buttons" style="margin-bottom:2rem">
+      <a class="btn primary" href={site.cvFile}>Download PDF</a>
+    </div>
+
+    <h2 style="margin-top:0">Education</h2>
+    <p>
+      <strong>Cornell University</strong>, Ph.D. in Physics, 2026&ndash;expected 2032<br />
+      <strong>Manhattan University</strong>, B.S. in Physics, minor in Mathematics (Honors), summa cum laude, 2026
+    </p>
+
+    <h2>Research experience</h2>
+    <ul>
+      <li><strong>ATLAS Collaboration</strong> (CERN), 2023&ndash;2025: Higgs width analysis, then the QE-HZZ group
+        (simulation, theory, and analysis of entanglement in H &rarr; ZZ &rarr; 4&#8467;)</li>
+      <li><strong>Hubble tension research</strong>, Manhattan University, 2025&ndash;2026: MCMC inference for a horizon
+        entanglement model</li>
+    </ul>
+
+    <h2>Publications</h2>
+    <ul>
+      <li>ATLAS Collaboration (contributor), <em>Phys. Rev. Lett.</em> 137, 111804 (2026), Editors' Suggestion</li>
+      <li>Sakharov, Konoplich, Gogberashvili, Simoni, <em>Universe</em> 12(7), 192 (2026)</li>
+    </ul>
+    <p class="small muted">Full details and links are on the <a href="/publications/">publications page</a>.</p>
+
+    <h2>Selected honors</h2>
+    <ul>
+      <li>Francis B. Taylor Medal for Excellence in Science and Mathematics</li>
+      <li>Brother Kane Medal for Physics</li>
+      <li>Phi Beta Kappa; Sigma Pi Sigma</li>
+    </ul>
+
+    <h2>Skills</h2>
+    <p>C++, Python, Mathematica (FeynCalc), ROOT, MadGraph, LaTeX, Linux</p>
+
+    <!-- TODO: replace public/Jack_Simoni_CV.pdf with an updated CV (Cornell status, current dates). -->
+  </div>
+</Base>

@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import { publications } from '../data/site';
+---
+
+<Base title="Publications" description="Papers and preprints">
+  <div class="wrap page">
+    <h1>Publications</h1>
+    <p class="lede">Papers, preprints, and collaboration notes.</p>
+    <div style="margin-top:1.5rem">
+      {
+        publications.map((p) => (
+          <div class="pub">
+            <div class="t">{p.title}</div>
+            <div class="muted">{p.authors}</div>
+            <div class="meta">
+              {p.venue} &middot; {p.status}
+              {p.doi && (
+                <>
+                  {' '}
+                  &middot; <a href={`https://doi.org/${p.doi}`}>doi:{p.doi}</a>
+                </>
+              )}
+              {p.arxiv && (
+                <>
+                  {' '}
+                  &middot; <a href={`https://arxiv.org/abs/${p.arxiv}`}>arXiv:{p.arxiv}</a>
+                </>
+              )}
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</Base>

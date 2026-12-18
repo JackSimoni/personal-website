@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  // Drafts only get a page in dev. The production build never creates them.
+  const posts = await getCollection('blog', ({ data }) => import.meta.env.DEV || !data.draft);
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const date = post.data.pubDate.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+---
+
+<Base title={post.data.title} description={post.data.description}>
+  <article class="wrap page prose">
+    <p class="meta" style="margin-bottom:0.5rem"><a href="/blog/">&larr; All posts</a></p>
+    <h1>{post.data.title}{post.data.draft && <span class="badge-draft">Draft</span>}</h1>
+    <p class="meta">
+      {date}
+      {post.data.tags.length > 0 && ' \u00b7 '}
+      {post.data.tags.map((t) => <span class="tag">{t}</span>)}
+    </p>
+    <hr />
+    <Content />
+  </article>
+</Base>

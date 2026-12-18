@@ -1,0 +1,163 @@
+---
+// All-sky CMB map (Mollweide projection) with two views:
+//  - Planck: real data (ESA Planck 2018 SMICA map), pre-rendered to public/images/ by tools/render_planck_map.py
+//  - Synthetic: a random sky generated in the browser, clearly labeled as not real data
+---
+
+<figure class="cmb">
+  <div class="cmb-toggle" role="group" aria-label="Choose which sky map to show">
+    <button type="button" class="btn on" id="cmb-show-planck" aria-pressed="true">Planck data</button>
+    <button type="button" class="btn" id="cmb-show-synth" aria-pressed="false">Synthetic sky</button>
+  </div>
+
+  <div id="cmb-planck">
+    <img
+      src="/images/planck-smica-mollweide.webp"
+      width="1600"
+      height="800"
+      loading="lazy"
+      alt="All-sky map of cosmic microwave background temperature fluctuations measured by Planck, in blue and red patches, with the Milky Way's plane masked as a gray band"
+    />
+    <figcaption>
+      <span>
+        The cosmic microwave background as measured by ESA's Planck satellite (SMICA map, 2018 release). Colors show
+        temperature differences of up to &plusmn;300 microkelvin around the 2.725 K average, roughly one part in
+        10,000 at most. The gray band hides foreground emission from our own galaxy.
+        Resolution is reduced for the web. Data: ESA and the Planck Collaboration.
+      </span>
+    </figcaption>
+  </div>
+
+  <div id="cmb-synth" hidden>
+    <canvas id="cmb" width="480" height="240" role="img" aria-label="Synthetic all-sky map of cosmic microwave background temperature fluctuations, in blue and red patches"></canvas>
+    <figcaption>
+      <span>
+        A synthetic, simplified sky in the style of CMB maps, not real data. The real CMB has much finer detail, and
+        the statistics of its patches carry the imprint of inflation.
+      </span>
+      <button id="cmb-new" type="button" class="btn">New sky</button>
+    </figcaption>
+  </div>
+</figure>
+
+<style>
+  .cmb { margin: 1.5rem 0 0; }
+  .cmb img, .cmb canvas { display: block; width: 100%; height: auto; }
+  .cmb figcaption { display: flex; gap: 1rem; align-items: center; justify-content: space-between; flex-wrap: wrap; margin-top: 0.5rem; color: var(--muted); font-size: 0.85rem; }
+  .cmb figcaption span { flex: 1; min-width: 14rem; }
+  .cmb .btn { cursor: pointer; font: inherit; font-size: 0.85rem; padding: 0.3rem 0.8rem; }
+  .cmb-toggle { display: flex; gap: 0.5rem; margin-bottom: 0.75rem; }
+  .cmb-toggle .btn.on { border-color: var(--accent); color: var(--accent); }
+</style>
+
+<script>
+  const canvas = document.getElementById('cmb') as HTMLCanvasElement | null;
+  const button = document.getElementById('cmb-new');
+  if (canvas) {
+    const ctx = canvas.getContext('2d')!;
+    const W = canvas.width, H = canvas.height;
+
+    function rng(seed: number) {
+      let a = seed >>> 0;
+      return () => {
+        a = (a + 0x6d2b79f5) | 0;
+        let t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+    const gauss = (r: () => number) => Math.sqrt(-2 * Math.log(r() + 1e-12)) * Math.cos(2 * Math.PI * r());
+
+    // Planck-like colour ramp, cold (blue) to hot (red).
+    const stops: [number, number[]][] = [
+      [0, [0, 0, 100]], [0.2, [0, 70, 255]], [0.4, [120, 200, 255]], [0.5, [255, 255, 235]],
+      [0.65, [255, 210, 60]], [0.82, [235, 60, 20]], [1, [100, 0, 0]],
+    ];
+    function colour(t: number): [number, number, number] {
+      t = Math.max(0, Math.min(1, t));
+      for (let i = 1; i < stops.length; i++) {
+        if (t <= stops[i][0]) {
+          const [t0, c0] = stops[i - 1], [t1, c1] = stops[i];
+          const f = (t - t0) / (t1 - t0);
+          return [c0[0] + f * (c1[0] - c0[0]), c0[1] + f * (c1[1] - c0[1]), c0[2] + f * (c1[2] - c0[2])];
+        }
+      }
+      return [100, 0, 0];
+    }
+
+    function render(seed: number) {
+      const r = rng(seed);
+      const N = 320;
+      const kx = new Float32Array(N), ky = new Float32Array(N), kz = new Float32Array(N);
+      const ph = new Float32Array(N), amp = new Float32Array(N);
+      for (let i = 0; i < N; i++) {
+        const k = 3 + Math.pow(r(), 1.6) * 55;
+        // Power falls off at small scales and has a broad bump, a loose nod to the acoustic peak.
+        const w = Math.exp(-Math.pow(k / 60, 2)) * (1 + 1.3 * Math.exp(-Math.pow((k - 28) / 9, 2)));
+        let x = gauss(r), y = gauss(r), z = gauss(r);
+        const n = Math.hypot(x, y, z) || 1;
+        kx[i] = (x / n) * k; ky[i] = (y / n) * k; kz[i] = (z / n) * k;
+        ph[i] = r() * 2 * Math.PI;
+        amp[i] = w * gauss(r);
+      }
+
+      const field = new Float32Array(W * H).fill(NaN);
+      let sum = 0, sum2 = 0, count = 0;
+      const S2 = Math.SQRT2;
+      for (let py = 0; py < H; py++) {
+        const Y = (1 - ((py + 0.5) / H) * 2) * S2;
+        const theta = Math.asin(Math.max(-1, Math.min(1, Y / S2)));
+        const phi = Math.asin(Math.max(-1, Math.min(1, (2 * theta + Math.sin(2 * theta)) / Math.PI)));
+        const cphi = Math.cos(phi), sphi = Math.sin(phi), ct = Math.cos(theta);
+        for (let px = 0; px < W; px++) {
+          const X = ((px + 0.5) / W * 2 - 1) * 2 * S2;
+          if ((X * X) / 8 + (Y * Y) / 2 > 1) continue;
+          const lam = ct > 1e-6 ? (Math.PI * X) / (2 * S2 * ct) : 0;
+          const nx = cphi * Math.cos(lam), ny = cphi * Math.sin(lam), nz = sphi;
+          let v = 0;
+          for (let i = 0; i < N; i++) v += amp[i] * Math.cos(kx[i] * nx + ky[i] * ny + kz[i] * nz + ph[i]);
+          field[py * W + px] = v;
+          sum += v; sum2 += v * v; count++;
+        }
+      }
+      const mean = sum / count;
+      const sd = Math.sqrt(sum2 / count - mean * mean) || 1;
+
+      const img = ctx.createImageData(W, H);
+      for (let i = 0; i < W * H; i++) {
+        const v = field[i];
+        if (Number.isNaN(v)) { img.data[i * 4 + 3] = 0; continue; }
+        const [cr, cg, cb] = colour(0.5 + (v - mean) / (5 * sd));
+        img.data[i * 4] = cr; img.data[i * 4 + 1] = cg; img.data[i * 4 + 2] = cb; img.data[i * 4 + 3] = 255;
+      }
+      ctx.clearRect(0, 0, W, H);
+      ctx.putImageData(img, 0, 0);
+      ctx.strokeStyle = 'rgba(255,255,255,0.25)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.ellipse(W / 2, H / 2, W / 2 - 0.5, H / 2 - 0.5, 0, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+
+    let drawn = false;
+    const ensureDrawn = () => { if (!drawn) { render(2026); drawn = true; } };
+    document.getElementById('cmb-show-planck')?.addEventListener('click', () => setView('planck'));
+    document.getElementById('cmb-show-synth')?.addEventListener('click', () => { ensureDrawn(); setView('synth'); });
+    function setView(v: 'planck' | 'synth') {
+      document.getElementById('cmb-planck')!.hidden = v !== 'planck';
+      document.getElementById('cmb-synth')!.hidden = v !== 'synth';
+      for (const [id, name] of [['cmb-show-planck', 'planck'], ['cmb-show-synth', 'synth']]) {
+        const b = document.getElementById(id)!;
+        b.classList.toggle('on', v === name);
+        b.setAttribute('aria-pressed', String(v === name));
+      }
+    }
+    button?.addEventListener('click', () => {
+      (button as HTMLButtonElement).disabled = true;
+      requestAnimationFrame(() => setTimeout(() => {
+        render(Math.floor(Math.random() * 1e9));
+        (button as HTMLButtonElement).disabled = false;
+      }, 0));
+    });
+  }
+</script>

@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+---
+
+<Base title="Contact" description="How to reach me">
+  <div class="wrap page">
+    <h1>Contact</h1>
+    <p class="lede">The best way to reach me is by email.</p>
+
+    <p>
+      Email:{' '}
+      <a id="email" href="#" data-u={site.email.user} data-d={site.email.domain}>(enable JavaScript to see my address)</a>
+    </p>
+    <p>
+      GitHub: <a href={site.github}>{site.github.replace('https://', '')}</a>
+    </p>
+    <p>
+      ORCID: <a href={site.orcid}>{site.orcid.replace('https://', '')}</a>
+    </p>
+    <p>
+      INSPIRE: <a href={site.inspire}>{site.inspire.replace('https://', '')}</a>
+    </p>
+    <!-- TODO: add your Cornell email or Google Scholar once you have them. -->
+  </div>
+</Base>
+
+<script>
+  // Builds the address in the browser so it isn't sitting in the page source for scrapers.
+  const el = document.getElementById('email');
+  if (el) {
+    const addr = `${el.dataset.u}@${el.dataset.d}`;
+    el.textContent = addr;
+    el.setAttribute('href', `mailto:${addr}`);
+  }
+</script>

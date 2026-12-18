@@ -1,0 +1,37 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+
+// In `npm run dev` you see drafts (with a badge). In the production build they are left out.
+const posts = (await getCollection('blog', ({ data }) => import.meta.env.DEV || !data.draft)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+const fmt = (d: Date) => d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+---
+
+<Base title="Blog" description="Writing about physics and grad school">
+  <div class="wrap page">
+    <h1>Blog</h1>
+    <p class="lede">Physics explainers and notes from graduate school.</p>
+    {
+      posts.length === 0 ? (
+        <div class="empty" style="margin-top:1.5rem">Posts are coming soon.</div>
+      ) : (
+        <ul class="post-list">
+          {posts.map((p) => (
+            <li>
+              <a class="title" href={`/blog/${p.id}/`}>{p.data.title}</a>
+              {p.data.draft && <span class="badge-draft">Draft</span>}
+              <div class="meta">
+                {fmt(p.data.pubDate)}
+                {p.data.tags.length > 0 && ' \u00b7 '}
+                {p.data.tags.map((t) => <span class="tag">{t}</span>)}
+              </div>
+              {p.data.description && <p class="muted" style="margin:0.25rem 0 0">{p.data.description}</p>}
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </div>
+</Base>

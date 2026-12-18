@@ -1,0 +1,181 @@
+\documentclass[letterpaper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage[margin=0.6in,top=0.5in,bottom=0.5in]{geometry}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage[expansion=false]{microtype}
+\usepackage{amsmath}
+\usepackage{needspace}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\raggedbottom
+\raggedright
+
+\titleformat{\section}{\vspace{-4pt}\scshape\raggedright\large}{}{0em}{}[\color{black}\titlerule\vspace{-3pt}]
+\titleformat{\subsection}{\bfseries\raggedright}{}{0em}{}
+\titlespacing*{\section}{0pt}{8pt}{8pt}
+\titlespacing*{\subsection}{0pt}{6pt}{2pt}
+
+\setlist[itemize]{leftmargin=0.15in,label={$\bullet$},itemsep=3pt,topsep=3pt,parsep=0pt}
+\newcommand{\sub}[1]{\vspace{-2pt}\begin{itemize}[leftmargin=0.3in,label={$\circ$},itemsep=1pt,topsep=2pt]#1\end{itemize}}
+
+\newcommand{\entry}[4]{%
+  \item[\textbullet]\ \textbf{#1}\hfill #2\\[-1pt]
+  {\small\textit{#3}\hfill\textit{#4}}\vspace{-2pt}}
+
+\newcommand{\Hllll}{$H \to ZZ \to 4\ell$}
+
+\newcommand{\cvsec}[1]{\needspace{6\baselineskip}\section{#1}}
+\begin{document}
+
+{\large\textbf{\textsf{Jack Simoni}}}\hfill Mobile: Available upon request.\\
+\href{mailto:jacksimoni2504@gmail.com}{jacksimoni2504@gmail.com}\hfill \href{https://github.com/jacksimoni}{github.com/jacksimoni}\\[2pt]
+Research Interests: High energy theory and phenomenology; new physics searches at collider experiments; quantum entanglement and quantum information theory; machine learning in HEP.
+
+\cvsec{Education}
+\begin{itemize}
+\entry{Cornell University}{Ithaca, NY}{Ph.D. Physics}{Aug 2026 -- Expected May 2032}
+\entry{Manhattan University}{Riverdale, NY}{B.S. Physics, Minor in Mathematics (Honors), Summa Cum Laude; GPA: 4.0}{May 2026}
+\end{itemize}
+
+\cvsec{Honors Thesis}
+\begin{itemize}
+\item \textbf{Honors Thesis}: ``Qutrit Entanglement in Z-Boson Pairs: A Probe for Beyond Standard Model Physics in Higgs Boson Processes.'' Defended April 2026. Advisor: Dr. Rostislav Konoplich.
+\end{itemize}
+
+\cvsec{Research Experience}
+\textbf{Affiliations}: \textit{NYU Experimental Particle Physics Group; ATLAS Experiment QE-HZZ Analysis Team.}
+\begin{itemize}
+\entry{Manhattan University, Hubble Tension Research}{Riverdale, NY}{Undergraduate Researcher --- Data Analysis}{Sep 2025 -- May 2026}
+\sub{
+\item \textbf{Data Collection}: Collected early and late-time cosmological probe data to test a proposed Horizon Entanglement Entropy Deficit (HEED) model as a potential resolution to the Hubble tension.
+\item \textbf{Data Analysis}: Performed MCMC parameter inference with the \texttt{emcee} library, generating likelihood scans and triangle plots to compare $\Lambda$CDM and HEED fits.
+}
+\entry{CERN --- ATLAS Collaboration, QE-HZZ Group}{Meyrin, Switzerland}{Undergraduate Researcher --- Theory (Onsite; Kakos Research Grant)}{Jun 2025 -- Jul 2025}
+\sub{
+\item \textbf{Qutrit Entanglement Studies}: Helped conduct onsite research of qutrit entanglement in the \Hllll\ process, contributing to an observation of qutrit entanglement between $Z$ bosons, the first experimentally verified qutrits produced in a collider experiment.
+\item \textbf{Theoretical Development}: Learned matrix element techniques and performed analytic calculations at LO for the \Hllll\ process in the BSM Regime (Higgs Characterization Model). Confirmed results by learning and applying Mathematica's FeynCalc library used for matrix element calculations.
+\item \textbf{BSM Angular Coefficients}: Derived theoretical fits of how QE-observables (angular coefficients) behave with the inclusion of BSM physics. Used MadGraph to confirm efficacy of fits. Found that QE-observables are sensitive probes of potential new physics effects at ATLAS.
+}
+\entry{CERN --- ATLAS Collaboration, QE-HZZ Group}{Remote}{Undergraduate Researcher --- Simulation \& Analysis}{Jun 2024 -- Jun 2025}
+\sub{
+\item \textbf{Machine Learning and BDTs}: Used ROOT TMVA to train boosted decision trees for the identical-lepton flavor classification problem in \Hllll, improving the reconstruction of the bipartite spin density matrix from ATLAS detector's measurements of kinematics. Obtained comparable results to mass-cuts.
+\item \textbf{Independent SDM Calculation}: Developed an independent C++ implementation for computing all terms of the bipartite spin density matrix, providing a cross-check of the group's Python pipeline.
+\item \textbf{Hto4l Implementation}: Integrated \texttt{Hto4l} into HZZ simulations and prepared samples for the group to be used for analysis efforts.
+\item \textbf{Entanglement Studies}: Performed preliminary studies on how entanglement observables are affected by BSM physics using ROOT, Python, Mathematica, and MadGraph to prepare samples.
+}
+\entry{CERN --- ATLAS Collaboration, Higgs Width Analysis (SM/BSM)}{Remote}{Undergraduate Researcher -- (Kakos Research Grant)}{Sep 2023 -- Jun 2024}
+\sub{
+\item \textbf{$H \to 4\ell$ Simulation}: Simulated proton--proton collisions using MadGraph and Hto4l. Used SMEFTsim packages to produce BSM simulations, and calculated respective decay widths with ROOT and C++.
+\item \textbf{Morphing}: Used the Morphing technique to calculate the Higgs decay width across a full phase space of Wilson coefficients that characterize CP-violating physics. Obtained quantifiable regions of where new physics may be seen in indirect Higgs decay width measurements.
+}
+\end{itemize}
+
+\cvsec{Publications}
+\begin{itemize}
+\item \textbf{Physical Review Letters 137, 111804 (2026), Editors' Suggestion}: ATLAS Collaboration (contributor), ``Measurements of $Z$-boson pair entanglement in decays of Higgs bosons at the ATLAS experiment.'' \href{https://doi.org/10.1103/y1nh-1b82}{doi:10.1103/y1nh-1b82}, \href{https://arxiv.org/abs/2603.26463}{arXiv:2603.26463}.
+\item \textbf{AI White Paper}: ``Building an AI-native Research Ecosystem for Experimental Particle Physics: A Community Vision.'' \href{https://arxiv.org/abs/2602.17582}{arXiv:2602.17582}.
+\item \textbf{Universe 12(7), 192 (2026)}: ``Hubble Tension as an Effect of Horizon Entanglement Nonequilibrium.'' A. Sakharov, R. Konoplich, M. Gogberashvili, and J. Simoni. \href{https://doi.org/10.3390/universe12070192}{doi:10.3390/universe12070192}, \href{https://arxiv.org/abs/2601.17938}{arXiv:2601.17938}.
+\item \textbf{ATLAS Support Note (ATL-COM-PHYS-2025-094)}: ``Probing quantum entanglement in the $H \to ZZ \to \ell\ell\ell\ell$ process in $pp$ collisions at $\sqrt{s}=13$ TeV with the ATLAS experiment.'' Listed as coauthor. (Contributor to journal article ATL-COM-PHYS-2025-1011).
+\end{itemize}
+
+\cvsec{Selected Presentations}
+\subsection{Individual Presentations}
+\begin{itemize}
+\item \textbf{PLANCK 2026 / 6th EuCAPT Symposium, CERN, May 2026}: A. Sakharov, R. Konoplich, M. Gogberashvili, and J. Simoni ``Horizon Entanglement Nonequilibrium as a Late-Time Resolution of the Hubble Tension'' (Poster Presentation).
+\item \textbf{Manhattan University Honors Thesis Defense, April 2026}: Jack Simoni, ``Qutrit Entanglement in Z-Boson Pairs: A Probe for Beyond Standard Model Physics in Higgs Boson Processes'' (Oral Defense Presentation).
+\item \textbf{Summer Research Scholars Conference, Riverdale, NY, September 2025}: Jack Simoni, ``Qutrit Entanglement in Z-Boson Pairs: A Probe for Beyond Standard Model Physics in Higgs Boson Processes'' (Poster \& PowerPoint Presentation) -- Competitive campus program; \$3500 grant for Summer Research.
+\item \textbf{QE-HZZ Analysis Team Meetings, June \& July 2025}: Jack Simoni, ``BSM Effects on Entanglement Coefficients'' (PowerPoint Presentation) and ``Studying the Effects of Z-Pairing on Spin Density Matrix Coefficients Using Machine Learning'' (PowerPoint Presentation).
+\item \textbf{43rd Annual Rochester Symposium for Physics, Astronomy, and Optics Students (RSPS), City College of New York, March 2025}: Jack Simoni, ``The Study of Quantum Entanglement in the Standard Model and Beyond'' (PowerPoint Presentation).
+\item \textbf{QE-HZZ Analysis Team Meetings, November \& September 2024}: Jack Simoni, ``Spin Density Matrix Calculation in SM and BSM'' and ``HZZ Quantum Entanglement: Simulation and Results'' (PowerPoint Presentations).
+\item \textbf{Summer Research Scholars Conference, Riverdale, NY, September 2024}: Jack Simoni, ``The Study of Quantum Entanglement and the Higgs Boson Properties in the Standard Model and Beyond'' (Poster \& PowerPoint Presentation) -- Competitive campus program; \$3500 grant for Summer Research.
+\end{itemize}
+\subsection{Collaboration Presentations}
+\begin{itemize}
+\item \textbf{ATLAS Experiment HIGP Approval Meeting, November 2025}: Runxuan Wang on behalf of HZZ Analysis Team (co-author), ``Unblinded Results'' (PowerPoint Presentation).
+\item \textbf{ATLAS Editorial Board Meeting, July 2025}: Runxuan Wang on behalf of the HZZ Analysis Team (co-author), ``Update in ZZ Entanglement, Biases and Uncertainties'' (PowerPoint Presentation).
+\item \textbf{Resonant Multi-Leptons Working Group Status Meeting, July 2025}: Tairan Xu on behalf of the HZZ Analysis Team (co-author), ``Status: HZZ Quantum Entanglement'' (PowerPoint Presentation).
+\item \textbf{HKUST QE-HZZ Analysis Team Meeting, December 2024}: Kirill Prokofiev, Jiawei Wang, Rostislav Konoplich, Jack Simoni, et al., ``Run-2 EFT Analysis: cHWD and cHD Samples'' (PowerPoint Presentation).
+\item \textbf{QE-HZZ Analysis Team Meeting, November 2024}: Jack Simoni \& Rostislav Konoplich, ``Effective Field Theory and Spherical Harmonics'' (PowerPoint Presentation).
+\end{itemize}
+
+\cvsec{Workshops \& Training}
+\begin{itemize}
+\item \textbf{4th International Symposium on Particle Physics (2025)}: Invited to and attended the 4th International Symposium on Particle Physics remotely.
+\item \textbf{CERN Summer Student Programme (2025)}: Fully funded; 30-day intensive course on detectors, collider physics, QFT, and HEP computation.
+\item \textbf{Open Symposium on the European Strategy for Particle Physics (2025)}: Invited to and attended the European Strategy for Particle Physics remotely.
+\item \textbf{Berkeley Machine Learning for Fundamental Physics School (2024)}: Fully funded; One of only two undergraduate students selected; trained with PyTorch, TensorFlow, SALT, Athena, and ONNX on particle physics data sets.
+\item \textbf{SLAC: How To Do ATLAS Analysis (2024)}: Remote; Experience with BDTs, trigger systems, and Monte Carlo simulation in regards to the ATLAS Experiment.
+\end{itemize}
+
+\cvsec{Honors \& Awards}
+\begin{itemize}
+\item \textbf{Francis B. Taylor Medal for Excellence in Science and Mathematics}: The highest university award to the top student in science and mathematics at Manhattan University.
+\item \textbf{Brother Kane Medal for Physics}: Awarded to the top graduating physics student at Manhattan University.
+\item \textbf{James Patterson Scholarship}: \$10,000 total (2024--2026)
+\item \textbf{Kakos Summer Research Grants}: \$7,000 total (2024--2025)
+\item \textbf{Kakos Endowed Chair Grant}: Supported by R. Konoplich's Kakos Endowed Chair Grant (2023-2025)
+\item \textbf{Presidential Scholarship}: Manhattan University (2022--2026)
+\item \textbf{Honor Societies and Memberships}: Phi Beta Kappa (inducted as a junior), Pi Mu Epsilon, Epsilon Sigma Pi, Sigma Pi Sigma.
+\end{itemize}
+
+\cvsec{Teaching Experience}
+\begin{itemize}
+\entry{Community Outreach Coordinator, Society of Physics Students (SPS)}{Riverdale, NY}{Manhattan University}{Aug 2025 -- May 2026}
+\sub{
+\item \textbf{Tutoring Event Organizing}: Organized the SPS tutoring sessions at Manhattan University for Physics 1 and 2 courses. Personally crafted detailed problem sets and solution sheets and offered in-person tutoring before major exam periods.
+}
+\entry{IB Physics Teaching Assistant}{Yonkers, NY}{Yonkers Middle High School}{Jan 2023 -- Jun 2023}
+\sub{
+\item \textbf{Student Support}: Tutored 60 students in exam preparation and helped with problem sets for the IB Physics HL course at Yonkers Middle High School.
+}
+\end{itemize}
+
+\cvsec{Community Engagement}
+\begin{itemize}
+\entry{Admissions Champion, Physics \& Astronomy}{Riverdale, NY}{Kakos School of Arts \& Sciences, Manhattan University}{Nov 2023 -- May 2026}
+\sub{
+\item \textbf{Admissions Contact}: Served as a contact for student and families to inquire further about the physics major and astronomy minor offered at Manhattan University.
+}
+\entry{Student Panelist, External Advisory Board Meetings}{Riverdale, NY}{Kakos School of Arts \& Sciences, Manhattan University}{Oct 2025}
+\sub{
+\item \textbf{Advisory Board Engagement}: Invited to speak to the School's external professional advisory board comprised of alumni about the impact of donor support on undergraduate research at Manhattan University.
+}
+\entry{Student Panelist, Kakos School of Arts \& Sciences Open House}{Riverdale, NY}{Kakos School of Arts \& Sciences, Manhattan University}{Oct 2024}
+\sub{
+\item \textbf{Prospective Student Outreach}: Served on student panels for prospective students and families, answering questions about the student experience and research in Manhattan University's physics department.
+}
+\end{itemize}
+
+\cvsec{Professional Experience}
+\begin{itemize}
+\entry{Physics Lab Assistant}{Riverdale, NY}{Manhattan University Physics Department}{Sep 2023 -- Dec 2023}
+\sub{
+\item \textbf{Lab Preparation}: Prepared and maintained 20+ labs across mechanics and electromagnetism.
+}
+\entry{Client Services Technician}{Riverdale, NY}{Manhattan University IT Services}{Aug 2022 -- Jan 2023}
+\sub{
+\item \textbf{Technical Support}: Provided hardware, software, and classroom technology support for students and staff.
+}
+\end{itemize}
+
+\cvsec{Technical Skills}
+\begin{itemize}
+\item \textbf{Programming}: C++, Python (Qiskit, TensorFlow, Pytorch), Mathematica (FeynCalc)
+\item \textbf{HEP Tools}: ROOT (TMVA), MadGraph, Hto4l, LXPlus, GitLab
+\item \textbf{Other}: \LaTeX, HTML/CSS, Arduino, Linux
+\end{itemize}
+
+\cvsec{Languages}
+\begin{itemize}
+\item English (Fluent)
+\item Albanian (Fluent)
+\end{itemize}
+
+\cvsec{References}
+Available upon request.
+
+\end{document}

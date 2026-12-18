@@ -1,0 +1,56 @@
+---
+import Base from '../layouts/Base.astro';
+import CMBMap from '../components/CMBMap.astro';
+---
+
+<Base title="Research" description="Research interests and projects">
+  <div class="wrap page">
+    <h1>Research</h1>
+    <p class="lede">
+      My work sits where particle physics, quantum information, and cosmology meet.
+    </p>
+
+    <h2>Quantum entanglement at colliders</h2>
+    <p>
+      As part of the ATLAS QE-HZZ analysis team, I've studied entanglement in the decay of the Higgs boson to two Z
+      bosons, H &rarr; ZZ &rarr; 4&#8467;. Each Z boson is a spin-1 particle, so the pair forms a system of two
+      qutrits. ATLAS's published measurement,{' '}
+      <a href="https://doi.org/10.1103/y1nh-1b82">Phys. Rev. Lett. 137, 111804 (2026)</a> (an Editors' Suggestion),
+      found strong evidence of entanglement between the two Z bosons. I contributed to this work as an undergraduate.
+    </p>
+    <ul>
+      <li>Derived how entanglement observables (angular coefficients) change in the presence of beyond-Standard-Model
+        effects, checked with MadGraph.</li>
+      <li>Wrote an independent C++ implementation of the bipartite spin density matrix as a cross-check of the group's
+        analysis pipeline.</li>
+      <li>Trained boosted decision trees to improve identification of same-flavor leptons in the reconstruction.</li>
+    </ul>
+
+    <h2>Cosmology and the Hubble tension</h2>
+    <p>
+      Early- and late-time measurements of the expansion rate of the universe disagree. With collaborators, I've worked
+      on testing a proposed Horizon Entanglement Entropy Deficit (HEED) model as a possible resolution, comparing it with
+      &Lambda;CDM using MCMC parameter inference on cosmological data. The work is published in{' '}
+      <a href="https://doi.org/10.3390/universe12070192"><em>Universe</em> 12(7), 192 (2026)</a>.
+    </p>
+    <CMBMap />
+
+    <h2>Machine learning in high energy physics</h2>
+    <p>
+      I'm interested in how modern machine learning can sharpen particle physics analyses, from decision trees in ROOT
+      to deep learning frameworks. I attended the Berkeley Machine Learning for Fundamental Physics School and
+      contributed to a community white paper on AI-native research in experimental particle physics.
+    </p>
+
+    <h2>Earlier work</h2>
+    <p>
+      I began with the ATLAS Higgs width analysis, simulating H &rarr; 4&#8467; events and using morphing across Wilson
+      coefficients to map where CP-violating new physics could show up in indirect measurements of the Higgs width.
+    </p>
+
+    <p class="muted small" style="margin-top:2rem">
+      Descriptions here refer only to public results and my own contributions. See the{' '}
+      <a href="/publications/">publications page</a> for papers.
+    </p>
+  </div>
+</Base>
